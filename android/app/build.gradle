@@ -73,7 +73,7 @@ def enableProguardInReleaseBuilds = false
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
 android {
-    ndkVersion rootProject.ext.ndkVersion
+    // ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
@@ -107,7 +107,21 @@ android {
     }
 }
 
+
+repositories {
+    maven { url "$rootDir/app/libs/build/host/outputs/repo" }
+    maven { url "https://storage.googleapis.com/download.flutter.io" }
+    google()
+    mavenCentral()
+}
+
+
 dependencies {
+    // Flutter SDK modules - only include debug for now
+    debugImplementation 'com.example.flutter_sdk_module:flutter_debug:1.0'
+    // implementation 'com.example.flutter_sdk_module:flutter_profile:1.0'  // Commented out to avoid conflicts
+    releaseImplementation 'com.example.flutter_sdk_module:flutter_release:1.0'
+
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 

@@ -4,3 +4,12 @@ extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autoli
 rootProject.name = 'sdk_integ'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
+
+dependencyResolutionManagement {
+    repositories {
+        maven { url "$rootDir/app/libs/build/host/outputs/repo" }
+        maven { url "https://storage.googleapis.com/download.flutter.io" }
+        google()
+        mavenCentral()
+    }
+}

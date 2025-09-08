@@ -1,16 +1,13 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { View, Button, StyleSheet, StatusBar, useColorScheme, NativeModules } from 'react-native';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+type FBModuleType = {
+  openFBActivity: () => void;
+  sendToFB: (method: string, data: any) => Promise<void>;
+};
+
+const { FBModule } = NativeModules as { FBModule: FBModuleType };
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -26,12 +23,28 @@ function App() {
 function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
 
+  const openFbSDK = () => {
+    FBModule.openFBActivity();
+  };
+
+  const sendToFbSDK = async () => {
+    try {
+      await FBModule.sendToFB('userData', { userId: 123, name: 'John' });
+    } catch (error) {
+      console.error('Error sending to FB:', error);
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+    <View
+      style={[
+        styles.container,
+        { paddingTop: safeAreaInsets.top, paddingBottom: safeAreaInsets.bottom },
+      ]}>
+      <Button title="Open FB SDK Screen" onPress={openFbSDK} />
+      {/* <View style={{ marginTop: 16 }}>
+        <Button title="Send Data to FB SDK" onPress={sendToFbSDK} />
+      </View> */}
     </View>
   );
 }
@@ -39,6 +52,8 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 
